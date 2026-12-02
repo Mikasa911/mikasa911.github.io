@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Suit Breaker with me</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+         background: #14062a; color: #f3eaff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px; box-sizing: border-box; }
+  h1 { font-size: 28px; margin: 0 0 8px; color: #ffd36b; }
+  p { margin: 0 0 24px; color: #cdbfe6; line-height: 1.5; }
+  a { display: inline-block; background: #ffc64a; color: #2a1340; font-weight: 700; padding: 14px 28px; border-radius: 999px; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Play Suit Breaker with me</h1>
+  <p>A card game where the last one holding cards is swallowed by the Black Hole. Free on Google Play.</p>
+  <a id="go" href="https://play.google.com/store/apps/details?id=com.suitbreaker.game">Get Suit Breaker on Google Play</a>
+</main>
+<script>
+  // With the game installed, Android opens it straight from the link (an App Link) and this page never shows.
+  // Otherwise: open the game if it's there, else Google Play, which hands the room (c) and inviter (r) to the game after install.
+  var q = new URLSearchParams(location.search), ok = /^[A-Za-z0-9]{1,64}$/, parts = [];
+  ["c", "r"].forEach(function (k) { var v = q.get(k); if (v && ok.test(v)) parts.push(k + "=" + v); });
+  var pkg = "com.suitbreaker.game";
+  var store = "https://play.google.com/store/apps/details?id=" + pkg + (parts.length ? "&referrer=" + encodeURIComponent(parts.join("&")) : "");
+  document.getElementById("go").href = store;
+  if (/android/i.test(navigator.userAgent))
+    location.href = "intent://" + location.host + location.pathname + "?" + parts.join("&") +
+      "#Intent;scheme=https;package=" + pkg + ";S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
+  else location.href = store;
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.suitbreaker.game",
+      "sha256_cert_fingerprints": [
+        "B1:92:39:8F:75:8E:CD:B5:28:1E:91:95:49:DC:1E:9F:55:60:9F:2B:1E:05:F1:73:C0:23:F2:5B:2D:28:FA:16",
+        "90:39:F0:A7:8A:41:72:1E:A2:EE:E9:D5:88:D0:51:BC:45:24:2D:FC:AD:02:EA:54:03:AA:65:C1:E2:57:9B:A9"
+      ]
+    }
+  }
+]
