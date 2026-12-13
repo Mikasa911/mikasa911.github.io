@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Scarf Games</title>
+<meta name="description" content="Free games on Google Play: Parry Party and Scoop Loop.">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #14062a; color: #f3eaff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px; box-sizing: border-box; }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  h1 { font-size: 30px; margin: 0 0 6px; color: #ffd36b; }
+  .sub { margin: 0 0 24px; color: #cdbfe6; }
+  a.game { display: flex; align-items: center; gap: 16px; text-align: left; background: #241045; border-radius: 20px;
+           padding: 14px; margin: 0 0 14px; color: inherit; text-decoration: none; }
+  a.game:active, a.game:focus-visible { outline: 3px solid #ffc64a; }
+  a.game img { width: 76px; height: 76px; border-radius: 18px; flex: none; }
+  a.game b { display: block; font-size: 19px; color: #fff; }
+  a.game span { display: block; color: #cdbfe6; font-size: 15px; margin: 2px 0 8px; }
+  a.game i { font-style: normal; display: inline-block; background: #ffc64a; color: #2a1340; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Red Scarf Games</h1>
+  <p class="sub">Free on Google Play. Tap a game to get it.</p>
+  <a class="game" href="https://play.google.com/store/apps/details?id=com.parryparty.game">
+    <img src="parry-party.png" alt="">
+    <div><b>Parry Party</b><span>Deflect the ball, outlast everyone.</span><i>Get it on Google Play</i></div>
+  </a>
+  <a class="game" href="https://play.google.com/store/apps/details?id=com.scooploop.game">
+    <img src="scoop-loop.png" alt="">
+    <div><b>Scoop Loop</b><span>Draw loops around fleeing pets to rescue them.</span><i>Get it on Google Play</i></div>
+  </a>
+  <p class="sub" id="hint" hidden>If nothing opens, tap <b>&#8942;</b> at the top right, then <b>Open in Chrome</b>.</p>
+</main>
+<script>
+  // Instagram's and Facebook's in-app browsers on Android drop Play Store links, so there each game opens in Chrome instead.
+  var ua = navigator.userAgent;
+  if (/android/i.test(ua) && /Instagram|FBAN|FBAV|FB_IAB/.test(ua)) {
+    document.querySelectorAll("a.game").forEach(function (a) {
+      a.href = "intent://" + a.href.replace(/^https:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(a.href) + ";end";
+    });
+    document.getElementById("hint").hidden = false;
+  }
+</script>
+</body>
+</html>
